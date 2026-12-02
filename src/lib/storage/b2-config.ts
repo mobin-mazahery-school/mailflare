@@ -41,7 +41,7 @@ export function getS3Config(env: B2Env): B2Config | null {
 	const keyId = (env.S3_ACCESS_KEY_ID ?? env.AWS_ACCESS_KEY_ID)?.trim();
 	const applicationKey = (env.S3_SECRET_ACCESS_KEY ?? env.AWS_SECRET_ACCESS_KEY)?.trim();
 	if (!bucket || !region || !keyId || !applicationKey || !S3_REGION_PATTERN.test(region)) return null;
-	return { keyId, applicationKey, bucket, region, endpoint: `s3.${region}.amazonaws.com` };
+	return { keyId, applicationKey, bucket, region, endpoint:  env.S3_ENDPOINT};
 }
 
 /** The S3-compatible bucket in use, if any. */
