@@ -49,6 +49,12 @@ export async function awsRequest(request: AwsRequest): Promise<Response> {
 	const body = request.body ?? "";
 	const method = request.method ?? "GET";
 	const headers = await signAwsRequest({ method, url, headers: request.headers ?? {}, body, region, service, credentials: config, });
+	console.log("[S3 DEBUG] Request:", {
+	  method,
+	  url: url.toString(),
+	  hostname: new URL(url).hostname,
+	  pathname: new URL(url).pathname,
+	});
 	const response = await fetch(url, { method, headers, body: method === "GET" || method === "HEAD" ? undefined : body });
 	if (!response.ok) throw await parseError(response);
 	return response;
