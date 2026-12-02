@@ -33,7 +33,7 @@ async function getOrCreateLicenseSettings(env: CloudflareEnv) {
 	return settings;
 }
 
-function toLicenseStatus(settings: typeof licenseSettings.$inferSelect): LicenseStatus {\
+function toLicenseStatus(settings: typeof licenseSettings.$inferSelect): LicenseStatus {
 	return {
 		plan: "team",
 		state: "active",
