@@ -44,7 +44,7 @@ export type AwsRequest = {
 export async function awsRequest(request: AwsRequest): Promise<Response> {
 	const { config, service } = request;
 	const region = request.region ?? config.region;
-	const url = new URL(`https://${request.host ?? `${service}.${region}.amazonaws.com`}${request.path ?? "/"}`);
+	const url = new URL(`${request.host ?? `https://${service}.${region}.amazonaws.com`}${request.path ?? "/"}`);
 	for (const [name, value] of Object.entries(request.query ?? {})) url.searchParams.set(name, value);
 	const body = request.body ?? "";
 	const method = request.method ?? "GET";
